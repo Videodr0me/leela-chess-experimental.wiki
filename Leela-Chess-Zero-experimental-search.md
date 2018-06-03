@@ -1,7 +1,3 @@
-#Welcome to the leela-chess-experimental wiki!
-
-##Short explanation of changes compared to vanilla leela chess zero:
-
 ### Single-legal-move positions (--auto-extend=1)
 Nodes (or chains of nodes) that have only one-legal-move are game theoretically completely linked. For example: Node A -> only one legal move -> Node B -> only one legal move -> Node C -> Many legal moves. Here A, B and C while different nodes are actually one game state, as from A you will inevitably land in C. They should have identical evaluations. Currently MCTS first vists A, propagates the score, then maybe visits B propagates the score and only on the third visit reaches C - while actually it could have directly  visited C and backed up that score to B and A. Not only would this save visits, but it is also probable that a deeper NN eval is more accurate then a shallow one (Beware: this is not always the case!). I called this auto-extending, because if only one legal move, we really want to first eval C and then just back up the score.
 
@@ -33,7 +29,7 @@ tournamentstatus final P1: +2974 -2925 =4101 Win: 50.24% Elo:  1.70 LOS: 73.82% 
 ```
 
 ### Certainty propagation (--certainty-prop=1)
-This is known in literature as MCTS-Solver or Proof-Number-Search. If we reach terminal (which are "certain") nodes, we can propagate the "certain" results from these nodes efficiently up the search-tree. Standard leela MCTS treats these "certain" results just like normal evaluations by the NN and does not use this information to prune branches. For example if one side can play a move thats leads to a terminal win node, we can make the parent node a "certain" win. Further, nodes whose children are all certain, become certain themselves with the max q among the certain childs being propagated up the tree. With this even MCTS can solve some shallow mates, and steer exploring the tree more efficently and avoid branches that are "proven" to no longer need exploration. Another nice property is that if we have a certain win at root we can play it immediatly, regardless of the visits that move received. 
+This is known in literature as MCTS-Solver or Proof-Number-Search. If we reach terminal (which are "certain") nodes, we can propagate the "certain" results from these nodes efficiently up the search-tree. Standard leela MCTS treats these "certain" results just like normal evaluations by the NN and does not use this information to prune branches. For example if one side can play a move thats leads to a terminal win node, we can make the parent node a "certain" win. Further, nodes whose children are all certain, become certain themselves with the max q among the certain childs being propagated up the tree. With this even MCTS can solve some shallow mates, and steer exploring the tree more efficiently and avoid branches that are "proven" to no longer need exploration. During move selection i always select decisive moves and always (try) to avoid anti-decisive moves (see Teytaud). Another nice property is that if we have a certain win at root we can play it immediatly, regardless of the visits that move received. 
 
 One example position 
 
