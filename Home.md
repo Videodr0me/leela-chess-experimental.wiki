@@ -46,9 +46,9 @@ q_ += (v - q_) / (std::powf(n_, gamma) + 1);
 n_++;
 ```
 with sensible values for gamma between 0.5 and 1. I just picked 0.75 and got these results:
-
-
-
+```
+tournamentstatus final P1: +3138 -2431 =4431 Win: 53.54% Elo: 24.60 LOS: 100.00% P1-W: +1805 -1143 =2052 P1-B: +1333 -1288 =2379
+```
 This is quite promising. Its plays stronger, its simpler (one could get rid of w altogether making the node memory footprint smaller), numerically it can not overflow (unlike w) and its completely game agnostic. I hope somebody tries this in the go client (or has already tried something similar) and reports their results and conclusions.
 
 ### Optimal-Selection (--optimal-select=1)
