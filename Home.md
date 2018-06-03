@@ -52,7 +52,7 @@ tournamentstatus final P1: +3138 -2431 =4431 Win: 53.54% Elo: 24.60 LOS: 100.00%
 This is quite promising. Its plays stronger, its simpler (one could get rid of w altogether making the node memory footprint smaller), numerically it can not overflow (unlike w) and its completely game agnostic. I hope somebody tries this in the go client (or has already tried something similar) and reports their results and conclusions.
 
 ### Optimal-Selection (--optimal-select=1)
-This is not yet final - and just a playground for various selection strategies, currently it does fantastically well at tactics but suffers somewhat in selfplay, even though results against different opponents (non leela) are. Needs more work. Might be useful for long analysis as it restores MCTS convergence properties (under some circumstances leela would never find moves no matter how many nodes visited.) Not recommended at the moment.
+This is not yet final - and just a playground for various selection strategies, currently it does fantastically well at tactics but suffers somewhat in selfplay, even though results against different opponents (non leela) are better. Needs more work. Might be useful for long analysis as it restores MCTS convergence properties (under some circumstances leela would never find moves no matter how many nodes visited.) Not recommended at the moment.
 
 
 Note: all tests done with NN 5d46d9c438a6901e7cd8ebfde15ec00117119cabfcd528d4ce5f568243ded5ee
