@@ -64,6 +64,14 @@ tournamentstatus final P1: +3138 -2431 =4431 Win: 53.54% Elo: 24.60 LOS: 100.00%
 ```
 This is quite promising. Its plays stronger, its simpler (one could get rid of w altogether making the node memory footprint smaller), numerically it can not overflow (unlike w) and its completely game agnostic. I hope somebody tries this in the go client (or has already tried something similar) and reports their results and conclusions.
 
+One examplary position:
+position fen r4rk1/1bR1bppp/4pn2/1p2N3/1P6/P3P3/4BPPP/3R2K1 b - - 0 1
+go nodes 50000
+.
+.
+info depth 2 seldepth 35 time 28233 nodes 40825 score cp 0 certain 0 hashfull 233 nps 1446 pv b7e4 c7e7 f6d5 e7d7 d5c3 d1e1 f7f6 f2f3 e4d5 e3e4 f6e5 e4d5 e6d5 e2d3 f8e8 d7b7 a8a3 d3b5 c3b5 b7b5 a3d3 b5b7 e5e4 f3e4 d5e4 b4b5 e4e3 b5b6 d3b3 g1f1 b3b2 e1e2 b2b1
+info depth 2 seldepth 35 time 28435 nodes 41396 score cp 110 certain 0 hashfull 234 nps 1455 pv e7d6 d1d6 f6e8 d6b6 e8c7 b6b7 f8c8 e2f3 a8a3 g2g4 a3c3 e5c6 g8f8 c6a7 c8a8 g1g2 h7h6 h2h4 c7d5 a7b5 c3b3 b5d6 b3b4 b7f7 f8g8 f7d7 a8f8
+
 ### Optimal-Selection (--optimal-select=1)
 This is not yet final - and just a playground for various selection strategies, currently it does well at tactics (170/200 WAC Silvertestsuite) but suffers somewhat in selfplay, even though results against different opponents (non leela) are better. Needs more work. Might be useful for long analysis as it restores MCTS convergence properties (under some circumstances leela would never find moves no matter how many nodes visited.) Not recommended at the moment.
 
