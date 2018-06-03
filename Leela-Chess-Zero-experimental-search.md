@@ -38,3 +38,17 @@ One example position
 lc0-cudnn selfplay --parallelism=8 --backend=multiplexing "--backend-opts=cudnn(threads=2)" --games=10000 --visits=100 --temperature=1 --tempdecay-moves=10 player1: --certainty-prop=1 --auto-extend=0 --backpropagate-mode=0 --optimal-select=0 player2: --auto-extend=0 --certainty-prop=0 --optimal-select=0 --backpropagate-mode=0
 tournamentstatus final P1: +2937 -2849 =4214 Win: 50.44% Elo:  3.06 LOS: 87.63% P1-W: +1718 -1140 =2142 P1-B: +1219 -1709 =2072
 ```
+
+### Power-Decay-Averaging Tree Search
+This is a variation on MA (Gudmundsson and Björnsson 2011) and partly of TO-MAST strategies (see Finnsson and Bjornsson 2008). While TO-MAST mainly uses MA for policy choices, Gudmundsson and Björnsson apply them to the propagation of Q. Instead of fixed weighting (corresponding to a percentage of visits) as in the aforementioned, i use a decay-power function that adapts to visit counts. MCTS in its Leela flavour often takes very long to revise initial optimistic (or pessimistic) evaluations that draw visits to suboptimal parts of the tree. To make lc0 update of q more adaptive and have less "memory" it can be restated as:
+q_ += (v - q_) / (std::powf(n_, gamma) + 1);
+n_++
+with sensible values for gamma between 0.5 and 1. I just picked 0.75 and got these results:
+
+
+
+From all tries this is the one that warrents a close look. Its stronger, its simpler (actually one could get rid of w altogether making the node memory footprint smaller), numerically it can not overflow (unlike w) and its completely game agnostic. I hope somebody tries this in the go client (or has already tried something similar) and reports if its beneficial.
+
+### Optimal-Selection
+This is not yet final - and just a playground for various selection strategies, currently --optimal-select=1 does fantastically well at tactics but suffers somewhat in selfplay, even though results agains different opponents (non leela) are sometimes very good. Needs more work.
+   Visits are updated after updating (internally w is updated)
