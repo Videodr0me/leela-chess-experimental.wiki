@@ -39,13 +39,13 @@ lc0-cudnn selfplay --parallelism=8 --backend=multiplexing "--backend-opts=cudnn(
 tournamentstatus final P1: +2937 -2849 =4214 Win: 50.44% Elo:  3.06 LOS: 87.63% P1-W: +1718 -1140 =2142 P1-B: +1219 -1709 =2072
 ```
 
-### Power-Decay-Averaging Tree Search (--backprop-mode==2)
+### Power-Decay-Averaging Tree Search (--backpropagate-gamma=0.75)
 This is a variation on MA (Gudmundsson and Björnsson 2011) and partly of TO-MAST strategies (see Finnsson and Bjornsson 2008). While TO-MAST mainly uses MA for policy choices, Gudmundsson and Björnsson apply them to the propagation of Q. Instead of fixed weighting (corresponding to a percentage of visits) as in the aforementioned, i use a decay-power function that adapts to visit counts. MCTS in its Leela flavour often takes very long to revise initial optimistic (or pessimistic) evaluations that draw visits to suboptimal parts of the tree. To make lc0 update of q more adaptive and have less "memory" it can be restated as:
 ```
 q_ += (v - q_) / (std::powf(n_, gamma) + 1);
 n_++;
 ```
-with sensible values for gamma between 0.5 and 1. I just picked 0.75 and got these results:
+with sensible values for gamma between 0.5 and 1.0 (1.0 is normal Leela MCTS). I just picked 0.75 and got these results:
 ```
 tournamentstatus final P1: +3138 -2431 =4431 Win: 53.54% Elo: 24.60 LOS: 100.00% P1-W: +1805 -1143 =2052 P1-B: +1333 -1288 =2379
 ```
