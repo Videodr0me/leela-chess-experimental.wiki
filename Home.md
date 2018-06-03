@@ -83,4 +83,5 @@ This is not yet final - and just a playground for various selection strategies, 
 
 
 Note: Test parameters were old default cpuct=1.2, fpu-reduction=0.0, and NN 5d46d9c438a6901e7cd8ebfde15ec00117119cabfcd528d4ce5f568243ded5ee
+
 For test positions threads=1 and batchsize=1 were used for reproducability.
