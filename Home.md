@@ -52,7 +52,7 @@ lc0-cudnn selfplay --parallelism=8 --backend=multiplexing "--backend-opts=cudnn(
 tournamentstatus final P1: +2937 -2849 =4214 Win: 50.44% Elo:  3.06 LOS: 87.63% P1-W: +1718 -1140 =2142 P1-B: +1219 -1709 =2072
 ```
 
-### Decreasing-Average-Q Tree Search (--backpropagate-gamma=0.75)
+### Moving-Average-Q (--backpropagate-gamma=0.75)
 This is a variation on MA (Gudmundsson and Björnsson 2011) and partly of TO-MAST strategies (see Finnsson and Bjornsson 2008). While TO-MAST mainly uses MA for policy choices, Gudmundsson and Björnsson apply them to the propagation of Q. MCTS in its Leela flavour often takes very long to revise initial optimistic (or pessimistic) evaluations that draw visits to suboptimal parts of the tree. The main idea is to make lc0 update of q more adaptive and have less "memory". I tried:
 
 **A decay-power function**
