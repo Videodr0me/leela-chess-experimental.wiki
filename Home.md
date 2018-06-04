@@ -64,10 +64,14 @@ Gamma=0.75 yielded these results at 10000 games with 100 visits per move:
 ```
 tournamentstatus final P1: +3138 -2431 =4431 Win: 53.54% Elo: 24.60 LOS: 100.00% P1-W: +1805 -1143 =2052 P1-B: +1333 -1288 =2379
 ```
-Seems not to work for higher visit searches, higher gammas tests pending ....
+but these results at 1000 games with 800 visits per move:
+```
+tournamentstatus final P1: +180 -193 =627 Win: 49.35% Elo: -4.52 LOS: 25.04% P1-W: +95 -102 =303 P1-B: +85 -91 =324
+```
+Additional datapoints (short matches at different visit counts and some back-of-the-envelope calculation) suggest that 0.95-0.97 should be a plausible range. Testing now with Gamma = 0.955 
 
 **Linear decay function**
-tests pending...
+Alternative: tests pending...
 
 ### Optimal-Selection (--optimal-select=1)
 This is not yet final - and just a playground for various selection strategies, currently it does well at tactics (170/200 WAC Silvertestsuite) but suffers somewhat in selfplay, even though results against different opponents (non leela) are better. Needs more work. Might be useful for long analysis as it restores MCTS convergence properties (under some circumstances leela would never find moves no matter how many nodes visited.) Not recommended at the moment.
