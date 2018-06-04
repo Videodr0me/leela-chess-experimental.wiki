@@ -68,9 +68,10 @@ but these results at 1000 games with 800 visits per move:
 ```
 tournamentstatus final P1: +180 -193 =627 Win: 49.35% Elo: -4.52 LOS: 25.04% P1-W: +95 -102 =303 P1-B: +85 -91 =324
 ```
-results for Gamma 0.955 are even worse:
+results for Gamma 0.955 at 800 visits per move are even worse:
 ```
-tournamentstatus final P1: +182 -218 =600 Win: 48.20% Elo: -12.51 LOS:  3.59% P1-W: +104 -111 =285 P1-B: +78 -107 =315```
+tournamentstatus final P1: +182 -218 =600 Win: 48.20% Elo: -12.51 LOS:  3.59% P1-W: +104 -111 =285 P1-B: +78 -107 =315
+```
 Strange that this does so well at 100 visits - maybe its just an initial bias that make it work with fewer node, and if more nodes are searched thast bias is insignificant? I am now moving to a linear formula.
 
 
