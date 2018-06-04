@@ -53,16 +53,18 @@ tournamentstatus final P1: +2937 -2849 =4214 Win: 50.44% Elo:  3.06 LOS: 87.63% 
 ```
 
 ### Power-Decay-Averaging Tree Search (--backpropagate-gamma=0.75)
-This is a variation on MA (Gudmundsson and Björnsson 2011) and partly of TO-MAST strategies (see Finnsson and Bjornsson 2008). While TO-MAST mainly uses MA for policy choices, Gudmundsson and Björnsson apply them to the propagation of Q. Instead of fixed weighting (corresponding to a percentage of visits) as in the aforementioned, i use a decay-power function that adapts to visit counts. MCTS in its Leela flavour often takes very long to revise initial optimistic (or pessimistic) evaluations that draw visits to suboptimal parts of the tree. To make lc0 update of q more adaptive and have less "memory" it can be restated as:
+This is a variation on MA (Gudmundsson and Björnsson 2011) and partly of TO-MAST strategies (see Finnsson and Bjornsson 2008). While TO-MAST mainly uses MA for policy choices, Gudmundsson and Björnsson apply them to the propagation of Q. MCTS in its Leela flavour often takes very long to revise initial optimistic (or pessimistic) evaluations that draw visits to suboptimal parts of the tree. Main idea is to make lc0 update of q more adaptive and have less "memory". I tried:
+
+**A decay-power function**
 ```
 q_ += (v - q_) / (std::powf(n_, gamma) + 1);
 n_++;
 ```
-with sensible values for gamma between 0.5 and 1.0 (1.0 is normal Leela MCTS). I just picked 0.75 and got these results:
+Gamma=0.75 yielded these results at 10000 games with 100 visits per move:
 ```
 tournamentstatus final P1: +3138 -2431 =4431 Win: 53.54% Elo: 24.60 LOS: 100.00% P1-W: +1805 -1143 =2052 P1-B: +1333 -1288 =2379
 ```
-This is quite promising. Its plays stronger, its simpler (one could get rid of w altogether making the node memory footprint smaller), numerically it can not overflow (unlike w) and its completely game agnostic. I hope somebody tries this in the go client (or has already tried something similar) and reports their results and conclusions.
+Seems not to work for higher visit searches, tests pending....
 
 One exemplary position is solved by standard leela mcts in 41396 visited nodes:
 ```
@@ -78,6 +80,9 @@ While backpropagate-gamma=0.75 solves it in 25269 visited nodes:
 ``` 
 info depth 2 seldepth 29 time 16916 nodes 25269 score cp 128 certain 0 hashfull 173 nps 1493 pv e7d6 d1d6 f6e8 d6b6 e8c7 b6b7 f8c8 g2g4 a8a3 e2f3 a3c3 g1g2 g8f8 h2h4 f7f6 e5c6 c7e8 c6d4 e8c7 d4b5 c7b5 b7b5 c3b3 b5b6 f8e7 b4b5
 ```
+** linear decay function**
+tests pending
+
 ### Optimal-Selection (--optimal-select=1)
 This is not yet final - and just a playground for various selection strategies, currently it does well at tactics (170/200 WAC Silvertestsuite) but suffers somewhat in selfplay, even though results against different opponents (non leela) are better. Needs more work. Might be useful for long analysis as it restores MCTS convergence properties (under some circumstances leela would never find moves no matter how many nodes visited.) Not recommended at the moment.
 
