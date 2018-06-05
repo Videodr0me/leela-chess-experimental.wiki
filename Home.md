@@ -78,10 +78,16 @@ Strange that this does so well at 100 visits - maybe its just an initial bias th
 q_ += (v - q_) / ((float)n_ * Beta) + 1);
 n_++;
 ```
-results for Beta=0.49 at 800 visits per move: 
+results for Beta=0.49 at 100 visits per move in 10000 games:
+```
+tournamentstatus final P1: +3775 -2486 =3739 Win: 56.45% Elo: 45.04 LOS: 100.00% P1-W: +1954 -1046 =2000 P1-B: +1821 -1440 =1739
+```
+
+results for Beta=0.49 at 800 visits per move in 1000 games: 
 ```
 tournamentstatus final P1: +210 -198 =592 Win: 50.60% Elo:  4.17 LOS: 72.38% P1-W: +122 -98 =280 P1-B: +88 -100 =312
 ```
+
 10.000 games are needed to get out of the noise. More results pending....
 
 
