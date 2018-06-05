@@ -73,7 +73,14 @@ results for Gamma 0.955 at 800 visits per move are even worse:
 tournamentstatus final P1: +182 -218 =600 Win: 48.20% Elo: -12.51 LOS:  3.59% P1-W: +104 -111 =285 P1-B: +78 -107 =315
 ```
 Strange that this does so well at 100 visits - maybe its just an initial bias that make it work with fewer node, and if more nodes are searched thast bias is insignificant? I am now moving to a linear formula.
-
+```
+q_ += (v - q_) / ((float)n_ * Beta) + 1);
+n_++;
+```
+results for Beta=0.49 at 800 visits per move: 
+```
+tournamentstatus final P1: +210 -198 =592 Win: 50.60% Elo:  4.17 LOS: 72.38% P1-W: +122 -98 =280 P1-B: +88 -100 =312
+```
 
 
 **Linear decay function**
