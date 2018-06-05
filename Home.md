@@ -73,6 +73,7 @@ results for Gamma 0.955 at 800 visits per move are even worse:
 tournamentstatus final P1: +182 -218 =600 Win: 48.20% Elo: -12.51 LOS:  3.59% P1-W: +104 -111 =285 P1-B: +78 -107 =315
 ```
 Strange that this does so well at 100 visits - maybe its just an initial bias that make it work with fewer node, and if more nodes are searched thast bias is insignificant? I am now moving to a linear formula.
+**Linear decay function**
 ```
 q_ += (v - q_) / ((float)n_ * Beta) + 1);
 n_++;
@@ -81,10 +82,8 @@ results for Beta=0.49 at 800 visits per move:
 ```
 tournamentstatus final P1: +210 -198 =592 Win: 50.60% Elo:  4.17 LOS: 72.38% P1-W: +122 -98 =280 P1-B: +88 -100 =312
 ```
+10.000 games are needed to get out of the noise. More results pending....
 
-
-**Linear decay function**
-Alternative: tests pending...
 
 ### Optimal-Selection (--optimal-select=1)
 This is not yet final - and just a playground for various selection strategies, currently it does well at tactics (170/200 WAC Silvertestsuite) but suffers somewhat in selfplay, even though results against different opponents (non leela) are better. Needs more work. Might be useful for long analysis as it restores MCTS convergence properties (under some circumstances leela would never find moves no matter how many nodes visited.) Not recommended at the moment.
