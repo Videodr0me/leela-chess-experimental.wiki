@@ -87,7 +87,9 @@ results for Beta=0.49 at 800 visits per move in 1000 games:
 ```
 tournamentstatus final P1: +210 -198 =592 Win: 50.60% Elo:  4.17 LOS: 72.38% P1-W: +122 -98 =280 P1-B: +88 -100 =312
 ```
-
+```
+tournamentstatus final P1: +39 -55 =406 Win: 48.40% Elo: -11.12 LOS:  4.94% P1-W: +31 -15 =203 P1-B: +8 -40 =203
+````
 10.000 games are needed to get out of the noise. More results pending....
 
 
