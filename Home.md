@@ -54,10 +54,14 @@ lc0-cudnn selfplay --parallelism=8 --backend=multiplexing "--backend-opts=cudnn(
 tournamentstatus final P1: +2937 -2849 =4214 Win: 50.44% Elo:  3.06 LOS: 87.63% P1-W: +1718 -1140 =2142 P1-B: +1219 -1709 =2072
 ```
 **Update**
+
 The certainty propagation was updated to. (1) test for terminal nodes immediatly when creating child nodes (2) only check for siblings if the propagated v is certain and (3) and offer an additonal mode for expansion selection.
 
---certainty-prop=1 doesn't avoids selecting anti-decisive moves and is slightly stronger 
+--certainty-prop=1 doesn't avoids selecting anti-decisive moves and is slightly stronger (see test below)
+
 --certainty-prop=2 avoids selecting anti-decisive moves
+
+They will probably soon be a --certainty-prop=3 which better balances the overestimation of --certainty-prop=2 and the underestimation of --certainty-prop=1. For more details see Winands et. al..
 
 Match between --certainty-prop=1 and certainty--prop=2:
 ```
