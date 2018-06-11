@@ -27,9 +27,11 @@ lc0-cudnn selfplay --parallelism=8 --backend=multiplexing "--backend-opts=cudnn(
 
 tournamentstatus final P1: +2974 -2925 =4101 Win: 50.24% Elo:  1.70 LOS: 73.82% P1-W: +1705 -1267 =2028 P1-B: +1269 -1658 =2073
 ```
-
 ### Certainty propagation (--certainty-prop=1)
-This is known in literature as MCTS-Solver or Proof-Number-Search. If we reach terminal (which are "certain") nodes, we can propagate the "certain" results from these nodes efficiently up the search-tree. Standard leela MCTS treats these "certain" results just like normal evaluations by the NN and does not use this information to prune branches. For example if one side can play a move thats leads to a terminal win node, we can make the parent node a "certain" win. Further, nodes whose children are all certain, become certain themselves with the max q among the certain childs being propagated up the tree. With this even MCTS can solve some shallow mates, and steer exploring the tree more efficiently and avoid branches that are "proven" to no longer need exploration. During move selection i always select decisive moves and always (try) to avoid anti-decisive moves (see Teytaud). Another nice property is that if we have a certain win at root we can play it immediatly, regardless of the visits that move received. 
+
+Certainty propagation is known in literature as MCTS-Solver or Proof-Number-Search (Winands et. al). If we reach terminal (which are "certain") nodes, we can propagate the "certain" results from these nodes efficiently up the search-tree. Standard leela MCTS treats these "certain" results just like normal evaluations by the NN and does not use this information to prune branches. For example if one side can play a move thats leads to a terminal win node, we can make the parent node a "certain" win. Further, nodes whose children are all certain, become certain themselves with the max q among the certain childs being propagated up the tree. With this even MCTS can solve some shallow mates, and steer exploring the tree more efficiently and avoid branches that are "proven" to no longer need exploration. During move selection i always select decisive (winning#) moves and always (try) to avoid anti-decisive (loosing) moves. 
+
+A nice property is that if we have a certain win at root we can play it immediatly, regardless of the visits that move received. 
 
 One example position where current leela needs 446439 nodes to find the key move Qf8+: 
 ```
@@ -51,6 +53,31 @@ Again the general effect is probably small and hard to measure as proof-search n
 lc0-cudnn selfplay --parallelism=8 --backend=multiplexing "--backend-opts=cudnn(threads=2)" --games=10000 --visits=100 --temperature=1 --tempdecay-moves=10 player1: --certainty-prop=1 --auto-extend=0 --backpropagate-mode=0 --optimal-select=0 player2: --auto-extend=0 --certainty-prop=0 --optimal-select=0 --backpropagate-mode=0
 tournamentstatus final P1: +2937 -2849 =4214 Win: 50.44% Elo:  3.06 LOS: 87.63% P1-W: +1718 -1140 =2142 P1-B: +1219 -1709 =2072
 ```
+**Update**
+The certainty propagation was updated to. (1) test for terminal nodes immediatly when creating child nodes (2) only check for siblings if the propagated v is certain and (3) and offer an additonal mode for expansion selection.
+
+--certainty-prop=1 doesn't avoids selecting anti-decisive moves and is slightly stronger 
+--certainty-prop=2 avoids selecting anti-decisive moves
+
+Match between --certainty-prop=1 and certainty--prop=2:
+```
+tournamentstatus final P1: +297 -279 =424 Win: 50.90% Elo:  6.25 LOS: 77.34% P1-W: +167 -130 =203 P1-B: +130 -149 =221
+```
+The updated certainty propagation is more effective than the old one. A very dramatic example is this position, where standard leela does not find the combination within 1 million visits:
+```
+position fen r1bq2rk/pp3pbp/2p1p1pQ/7P/3P4/2PB1N2/PP3PPR/2KR4 w - - 0 1
+go nodes 1000000
+.
+info depth 2 seldepth 49 time 768914 nodes 1000000 score cp 612 certain 0 hashfull 1000 nps 1300 pv h6e3 g6g5 f3g5 d8c7 h5h6 g7f6 h2h5 a7a5 e3f3 c7e7 g5h7 f6h4 f3f4 f7f5 f4h4 e7h4 h5h4 h8h7 g2g4 g8g6 d1g1 c8d7 g4g5 c6c5 d4c5 d7c6 f2f4 a8d8 h4h3 d8d5 g1e1 d5c5 h3e3 c6d7
+```
+This is --certainty-prop=1 --auto-extend=1 on the same position:
+```
+info depth 1 seldepth 18 time 1068 nodes 1214 score cp 12800 certain 34 hashfull 8 nps 1136 pv h6h7 h8h7 h5g6
+````
+
+The new scheme should gain a couple of elo in self-play and maybe more elo against other engines over the old scheme. Updated executable and tests will follow soon.
+
+
 
 ### Moving-Average-Q (--backpropagate-gamma=0.75)
 This is a variation on MA (Gudmundsson and Björnsson 2011) and partly of TO-MAST strategies (see Finnsson and Bjornsson 2008). While TO-MAST mainly uses MA for policy choices, Gudmundsson and Björnsson apply them to the propagation of Q. MCTS in its Leela flavour often takes very long to revise initial optimistic (or pessimistic) evaluations that draw visits to suboptimal parts of the tree. The main idea is to make lc0 update of q more adaptive and have less "memory". I tried:
