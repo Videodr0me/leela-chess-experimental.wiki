@@ -55,7 +55,7 @@ tournamentstatus final P1: +2937 -2849 =4214 Win: 50.44% Elo:  3.06 LOS: 87.63% 
 ```
 **Update**
 
-The certainty propagation was updated to. (1) test for terminal nodes immediatly when creating child nodes (2) only check for siblings if the propagated v is certain and (3) and offer an additonal mode for expansion selection.
+The certainty propagation was updated to: (1) test for terminal nodes immediatly when creating child nodes (2) only check for siblings if the propagated v is certain and (3) and offer an additonal mode for expansion selection.
 
 --certainty-prop=1 doesn't avoids selecting anti-decisive moves and is slightly stronger (see test below)
 
