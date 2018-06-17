@@ -40,8 +40,15 @@ Instead of changing softmax temperature this scheme encourages exploration of lo
 ---policy-compression=0.1 (medium)
 ---policy-compression=0.2 (strong)
 ```
+### Easy Early Visits:
+Tweaks the formula slightly to encourage early visits. The confidence bound is asymptotically unchanged but second and to a lesser degree third visits are more probable.
+```
+--easy-early-visits=0 (disabled)
+--easy-early-visits=1 (enabled)
+```
+Might help ever so slightly tactically - this is untested but might work well in conjunction with policy compression. Self-play might suffer, but untested against non-leela opponents. 
 
-### Do not trust initial visits (fully)
+### Do not trust initial visits q (fully)
 Similar to FPU this assumes that when selecting nodes for expansion that first backpropagated NN eval is still unreliable and gets averaged with parent-q for PUCT evaluation. Details of multiple flavours here:
 
 https://github.com/Videodr0me/leela-chess-experimental/wiki/Selection:-Don't-trust-initial-visits
