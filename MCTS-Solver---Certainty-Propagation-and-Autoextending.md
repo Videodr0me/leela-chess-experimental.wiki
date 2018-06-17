@@ -24,13 +24,13 @@ info depth 2 seldepth 22 time 8300 nodes 223093 score cp 12800 certain 88 hashfu
 **Update**
 
 The certainty propagation was updated to: (1) test for terminal nodes immediatly when creating child nodes (2) only check for siblings if the propagated v is certain and (3) and offer an additonal mode for expansion selection.
-````
---certainty-prop=1 doesn't avoids selecting anti-decisive moves and is slightly stronger (see test below)
---certainty-prop=2 avoids selecting anti-decisive moves 
---certainty-prop=3 experimental(sets upper confidence bound of draws to zero and halfs the confidence drecrease per visit for certain nodes)
+```
+--certainty-prop=1 is currently the strongest option and treats certain nodes just like terminal nodes
+--certainty-prop=2 avoids selecting certain nodes that loose
+--certainty-prop=3 experimental (sets upper confidence bound of draws to zero and halfs the confidence drecrease per visit for certain nodes)
 ```
 
-Avoiding to visit anti-decisive moves might lead to overestimation while, not adjusting the UCB for certainty can lead to underestimation. For more details see Winands et. al..
+Avoiding to visit certain moves that loose might lead to overestimation of the current path, while not adjusting the UCB for certainty can lead to underestimation. For more details see Winands et. al..
 
 The updated certainty propagation is more effective than the old one. A very dramatic example is this position, where standard leela does not find the combination within 1 million visits:
 
@@ -46,10 +46,7 @@ This is --certainty-prop=1 --auto-extend=1 on the same position:
 info depth 1 seldepth 18 time 1068 nodes 1214 score cp 12800 certain 34 hashfull 8 nps 1136 pv h6h7 h8h7 h5g6
 ````
 
-The new scheme should gain a couple of elo in self-play and maybe more elo against other engines over the old scheme. Updated executable and tests will follow soon.
-
-
-
+The new scheme should gain a couple of elo in self-play and maybe more elo against other engines over the old scheme (see match results below)
 
 ### Single-legal-move extension (--auto-extend=1)
 Nodes (or chains of nodes) that have only one-legal-move are game theoretically completely linked. For example: Node A -> only one legal move -> Node B -> only one legal move -> Node C -> Many legal moves. Here A, B and C while different nodes are actually one game state, as from A you will inevitably land in C. They should have identical evaluations. Currently MCTS first vists A, propagates the score, then maybe visits B propagates the score and only on the third visit reaches C - while actually it could have directly  visited C and backed up that score to B and A. Not only would this save visits, but it is also probable that a deeper NN eval is more accurate then a shallow one (Beware: this is not always the case!). I called this auto-extending, because if only one legal move, we really want to first eval C and then just back up the score.
@@ -86,13 +83,10 @@ Parameters: --certainty-prop=1 --auto-extend=1
 
 Match between (new) --certainty-prop=1 and certainty--prop=2 (1000 Games / 800 Visits):
 ```
-tournamentstatus final P1: +297 -279 =424 Win: 50.90% Elo:  6.25 LOS: 77.34% P1-W: +167 -130 =203 P1-B: +130 -149 =221
+P1: +297 -279 =424 Win: 50.90% Elo:  6.25 LOS: 77.34% P1-W: +167 -130 =203 P1-B: +130 -149 =221
 ```
-
 
 Match between --auto-extend=1 and standard lc0 (10000 games/100 visits per move):
 ```
-lc0-cudnn selfplay --parallelism=8 --backend=multiplexing "--backend-opts=cudnn(threads=2)" --games=10000 --visits=100 --temperature=1 --tempdecay-moves=10 player1: --certainty-prop=0 --auto-extend=1 --backpropagate-mode=0 --optimal-select=0 player2: --auto-extend=0 --certainty-prop=0 --optimal-select=0 --backpropagate-mode=0
-
-tournamentstatus final P1: +2974 -2925 =4101 Win: 50.24% Elo:  1.70 LOS: 73.82% P1-W: +1705 -1267 =2028 P1-B: +1269 -1658 =2073
+P1: +2974 -2925 =4101 Win: 50.24% Elo:  1.70 LOS: 73.82% P1-W: +1705 -1267 =2028 P1-B: +1269 -1658 =2073
 ```
