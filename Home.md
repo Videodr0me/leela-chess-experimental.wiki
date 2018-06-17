@@ -33,10 +33,13 @@ Large elo gains at low visit counts, but doesn't currently scale with larger vis
 Soon.
 
 
-### Compress low policy move probabilites 
-Instead of changing softmax temperature this scheme encourages exploration of low policy priors by compressing low probabilites more than high probabilites. See:
-
-Very good on tactics tests, but looses some self-play elo. Not tested against non-leela opponents.
+### Compress low policy move probabilites
+Instead of changing softmax temperature this scheme encourages exploration of low policy priors by compressing low probabilites more than high probabilites in relation to search depths. This does well at tactics (>170/200 WAC Silvertestsuite with standard cpuct=1.2) but suffers somewhat in selfplay, even though results against different opponents (non leela) are better. Might be useful for long analysis as it restores MCTS convergence properties (under some circumstances leela would never find moves no matter how many nodes visited.). 
+```
+-- policy-compression=0.0 (disabled)
+---policy-compression=0.1 (medium)
+---policy-compression=0.2 (strong)
+```
 
 ### Do not trust initial visits (fully)
 Similar to FPU this assumes that when selecting nodes for expansion that first backpropagated NN eval is still unreliable and gets averaged with parent-q for PUCT evaluation. Details of multiple flavours here:
@@ -66,6 +69,7 @@ https://github.com/Videodr0me/leela-chess-experimental/wiki/Sanity-Tests
 ## Optimal-Selection (--optimal-select=1)
 This is not yet final - and just a playground for various selection strategies, currently it does well at tactics (170/200 WAC Silvertestsuite) but suffers somewhat in selfplay, even though results against different opponents (non leela) are better. Needs more work. Might be useful for long analysis as it restores MCTS convergence properties (under some circumstances leela would never find moves no matter how many nodes visited.) Not recommended at the moment.
 
-Note: Test parameters were old default cpuct=1.2, fpu-reduction=0.0, and NN 5d46d9c438a6901e7cd8ebfde15ec00117119cabfcd528d4ce5f568243ded5ee
+### Notes
+Test parameters were old default cpuct=1.2, fpu-reduction=0.0, and NN 5d46d9c438a6901e7cd8ebfde15ec00117119cabfcd528d4ce5f568243ded5ee
 
 For test positions threads=1 and batchsize=1 were used for reproducability.
