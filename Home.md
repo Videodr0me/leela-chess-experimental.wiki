@@ -7,8 +7,14 @@ P1: +181 -152 =667 Win: 51.45% Elo: 10.08 LOS: 94.40% P1-W: +102 -69 =328 P1-B: 
 ```
 ### Backpropagation: Q-Moving-Average
 https://github.com/Videodr0me/leela-chess-experimental/wiki/Backpropagation:-Q-Moving-Average
+Works well at low visit searchs (< 800 visits per move) but fails at high visit searches - needs more investigation.
 
 ### Selection
+
+## Do not trust q from initial visits:
+More here:
+https://github.com/Videodr0me/leela-chess-experimental/wiki/Selection:-Don't-trust-initial-visits
+Did not yield any elo gains.
 
 ## Optimal-Selection (--optimal-select=1)
 This is not yet final - and just a playground for various selection strategies, currently it does well at tactics (170/200 WAC Silvertestsuite) but suffers somewhat in selfplay, even though results against different opponents (non leela) are better. Needs more work. Might be useful for long analysis as it restores MCTS convergence properties (under some circumstances leela would never find moves no matter how many nodes visited.) Not recommended at the moment.
