@@ -1,6 +1,6 @@
 ### Certainty propagation
 
-Certainty propagation is known in literature as MCTS-Solver or Proof-Number-Search (Winands et. al). If we reach terminal (which are "certain") nodes, we can propagate the "certain" results from these nodes efficiently up the search-tree. Standard leela MCTS treats these "certain" results just like normal evaluations by the NN and does not use this information to prune branches. For example if one side can play a move thats leads to a terminal win node, we can make the parent node a "certain" win. Further, nodes whose children are all certain, become certain themselves with the max q among the certain childs being propagated up the tree. With this even MCTS can solve some shallow mates, and steer exploring the tree more efficiently and avoid branches that are "proven" to no longer need exploration. During move selection i always select decisive (winning#) moves and always (try) to avoid anti-decisive (loosing) moves. 
+Certainty propagation is known in literature as MCTS-Solver or Proof-Number-Search (Winands et. al). If we reach terminal (which are "certain") nodes, we can propagate the "certain" results from these nodes efficiently up the search-tree. Standard leela MCTS treats these "certain" results just like normal evaluations by the NN and does not use this information to prune branches. For example if one side can play a move thats leads to a terminal win node, we can make the parent node a "certain" node scored as a loss from the opponents view. Further, nodes whose children are all certain, become certain themselves with the -max q among the certain childs. With this even MCTS can solve some shallow mates, and steer exploring the tree more efficiently and avoid branches that are "proven" to no longer need exploration.  
 
 A nice property is that if we have a certain win at root we can play it immediatly, regardless of the visits that move received. 
 
@@ -30,7 +30,7 @@ The certainty propagation was updated to: (1) test for terminal nodes immediatly
 --certainty-prop=3 experimental (sets upper confidence bound of draws to zero and halfs the confidence drecrease per visit for certain nodes)
 ```
 
-Avoiding to visit certain moves that loose might lead to overestimation of the current path, while not adjusting the UCB for certainty can lead to underestimation. For more details see Winands et. al..
+Avoiding to visit certain moves that loose might lead to overestimation of the current path, while not adjusting the UCB for certainty can lead to underestimation. This trade-off is also present for visting siblings of certain winning nodes, although to a much lesser degree. For more details see Winands et. al..
 
 The updated certainty propagation is more effective than the old one. A very dramatic example is this position, where standard leela does not find the combination within 1 million visits:
 
