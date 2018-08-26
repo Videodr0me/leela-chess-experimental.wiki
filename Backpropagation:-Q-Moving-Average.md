@@ -21,7 +21,7 @@ Match | power gamma=0.75 | linear beta=0.49
 
 Puzzling that both schemes do so well at 100 visits, but get relatively worse at larger visit searches. Static approaches like BRUE(alpha) also did not really make a difference. One would assume that the large visit search tree should have many nodes near the leaves with low visits and thus the scheme should work here too.
 
-Maybe there is an initial bias that is somehow correlated to the order of node visits and/or depth. It also might stem from a mismatch of the exploration and evaluation terms. There is definately something here that is worth studying, but its need more serious analytical work. I will revisit this later and look at some limited and/or dynamic methods.
+Maybe there is an initial bias that is somehow correlated to the order of node visits and/or depth. It also might stem from a mismatch of the exploration and evaluation terms. There is definitely something here that is worth studying, but its need more serious analytical work. I will revisit this later and look at some limited and/or dynamic methods.
 
 Individual matches in detail:
 ```
